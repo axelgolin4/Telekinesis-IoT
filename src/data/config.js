@@ -10,7 +10,7 @@ export const config = {
     instagram: "",
     facebook: "",
   },
-  empresaHermana: { nombre: "Plastikinesis", url: "https://plastikinesis.vercel.app/" },
+  empresaHermana: { nombre: "Plastikinesis", url: "https://www.plastikinesis.com/" },
 };
 
 export const telLink = () => `tel:+502${config.telefono.replace(/\D/g, "")}`;
