@@ -1,9 +1,7 @@
 import { getContent, locales } from "./content";
 
-// Dirección pública del sitio. En Vercel sale sola; con un dominio propio se puede fijar en NEXT_PUBLIC_SITE_URL.
-export const sitioUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+// Dirección pública del sitio: la que leen los buscadores y la que sale al compartir.
+export const sitioUrl = "https://www.telekinesisiot.site";
 
 // Título, descripción, versión en el otro idioma y vista previa al compartir.
 export function metaInicio(lang) {

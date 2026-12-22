@@ -11,9 +11,18 @@ const nextConfig = {
       },
     },
   },
-  // El sitio vive en /es y /en; la raíz va a español.
   async redirects() {
-    return [{ source: "/", destination: "/es", permanent: false }];
+    return [
+      // La dirección anterior de Vercel lleva al dominio propio, a la misma página.
+      {
+        source: "/:ruta*",
+        has: [{ type: "host", value: "telekinesisiot.vercel.app" }],
+        destination: "https://www.telekinesisiot.site/:ruta*",
+        permanent: true,
+      },
+      // El sitio vive en /es y /en; la raíz va a español.
+      { source: "/", destination: "/es", permanent: false },
+    ];
   },
 };
 
