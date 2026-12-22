@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
@@ -9,7 +10,25 @@ import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar({ lang, ui }) {
   const [open, setOpen] = useState(false);
+  const [seccion, setSeccion] = useState("inicio");
+  const pathname = usePathname();
   const enlace = (id) => `/${lang}#${id}`;
+
+  // La sección que cruza el tercio alto de la pantalla es la que se marca en el menú.
+  useEffect(() => {
+    const mirilla = new IntersectionObserver((entradas) => entradas.forEach((e) => e.isIntersecting && setSeccion(e.target.id)), {
+      rootMargin: "-30% 0px -69% 0px",
+    });
+    document.querySelectorAll("main section[id]").forEach((x) => mirilla.observe(x));
+    return () => mirilla.disconnect();
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const cerrar = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", cerrar);
+    return () => window.removeEventListener("keydown", cerrar);
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-borde bg-fondo/90 backdrop-blur-md">
@@ -21,7 +40,11 @@ export default function Navbar({ lang, ui }) {
         <ul className="hidden items-center gap-7 xl:flex">
           {ui.nav.map(({ id, label }) => (
             <li key={id}>
-              <a href={enlace(id)} className="py-2 text-[0.95rem] font-medium text-texto-2 transition-colors duration-150 hover:text-texto">
+              <a
+                href={enlace(id)}
+                aria-current={seccion === id ? "location" : undefined}
+                className="subraya py-2 text-[0.95rem] font-medium text-texto-2 transition-colors duration-150 hover:text-texto aria-[current]:text-texto"
+              >
                 {label}
               </a>
             </li>

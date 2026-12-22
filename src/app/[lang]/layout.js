@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
 import { getContent, hasLocale, locales } from "@/data/content";
+import { metaInicio } from "@/data/sitio";
 import "../globals.css";
 
 // Lexend para titulares (igual que Plastikinesis, para leerse como empresa hermana) e Inter para texto.
@@ -19,13 +20,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const { meta } = getContent(lang);
-  return {
-    title: meta.titulo,
-    description: meta.descripcion,
-    alternates: { languages: { es: "/es", en: "/en" } },
-    openGraph: { title: meta.titulo, description: meta.descripcion, locale: lang === "es" ? "es_GT" : "en_US", type: "website" },
-  };
+  return metaInicio(lang);
 }
 
 export default async function RootLayout({ children, params }) {
@@ -34,7 +29,7 @@ export default async function RootLayout({ children, params }) {
   const c = getContent(lang);
 
   return (
-    <html lang={lang} className={`${lexend.variable} ${inter.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang={lang} className={`${lexend.variable} ${inter.variable} h-full antialiased`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
       </head>
