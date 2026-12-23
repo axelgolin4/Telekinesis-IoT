@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Inter, Lexend } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
@@ -38,6 +39,8 @@ export default async function RootLayout({ children, params }) {
         <main className="flex-1">{children}</main>
         <Footer c={c} />
         <FloatingButtons ui={c.ui} />
+        {/* Cuenta visitas en Vercel, sin cookies */}
+        <Analytics />
       </body>
     </html>
   );
