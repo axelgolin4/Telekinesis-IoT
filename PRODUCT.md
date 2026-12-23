@@ -27,7 +27,7 @@ Eslogan: "Conectamos tecnología. Transformamos operaciones."
 ## Operating Context
 
 - Ubicación inicial: Guatemala, con visión de expandirse a Centroamérica y otros mercados.
-- Contacto provisional (compartido con Plastikinesis, sin nombre de persona porque atienden varias): WhatsApp +502 5544 7261, Plastikinesis@gmail.com. Debe ser configurable en un solo archivo.
+- Contacto (teléfono provisional compartido con Plastikinesis; sin nombre de persona porque atienden varias): WhatsApp +502 5544 7261 (compartido) y correo propio info@telekinesisiot.site. Debe ser configurable en un solo archivo.
 - Redes sociales configurables (aún no definidas).
 
 ## Capabilities and Constraints

@@ -1,9 +1,9 @@
 // Datos de contacto y redes configurables en un solo lugar.
-// Por ahora el contacto es el mismo de Plastikinesis (empresa hermana); cámbialo aquí cuando Telekinesis tenga el suyo.
+// El teléfono es el mismo de Plastikinesis (empresa hermana); cámbialo aquí cuando Telekinesis tenga el suyo.
 export const config = {
   telefono: "5544-7261",
   whatsapp: "50255447261", // código de país + número, sin espacios ni guiones
-  correo: "Plastikinesis@gmail.com",
+  correo: "info@telekinesisiot.site",
   // Deja vacía una red para ocultarla en el pie de página.
   redes: {
     linkedin: "",
