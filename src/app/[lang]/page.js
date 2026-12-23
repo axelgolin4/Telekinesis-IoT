@@ -7,6 +7,7 @@ import Revelar from "@/components/Revelar";
 import Soluciones from "@/components/Soluciones";
 import { getContent } from "@/data/content";
 import { config, telLink, whatsappLink } from "@/data/config";
+import { datosEmpresa } from "@/data/sitio";
 
 const iconosServicio = { software: Code2, automatizacion: Workflow, iot: Cpu, datos: LayoutDashboard };
 
@@ -28,6 +29,11 @@ export default async function Home({ params }) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEmpresa(lang)).replace(/</g, "\\u003c") }}
+      />
+
       {/* Inicio: la maqueta y el panel que la mueve */}
       <section id="inicio" className="relative isolate scroll-mt-20 overflow-hidden bg-noche text-white">
         <div className="absolute inset-0 -z-20 bg-gradient-to-br from-noche via-noche to-[#0f2c66]" />

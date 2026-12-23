@@ -1,3 +1,4 @@
+import { config } from "./config";
 import { getContent, locales } from "./content";
 
 // Dirección pública del sitio: la que leen los buscadores y la que sale al compartir.
@@ -24,5 +25,37 @@ export function metaInicio(lang) {
       images: [{ url: `/maqueta/compartir-${lang}.jpg`, width: 1200, height: 630, alt: meta.titulo }],
     },
     twitter: { card: "summary_large_image" },
+  };
+}
+
+// Nombre, logo y contacto de la empresa en el formato que leen los buscadores. Va en el inicio.
+export function datosEmpresa(lang) {
+  const { meta } = getContent(lang);
+  const inicio = `${sitioUrl}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${inicio}#sitio`,
+        name: "Telekinesis IoT",
+        alternateName: "telekinesisiot.site",
+        url: inicio,
+        inLanguage: locales,
+        publisher: { "@id": `${inicio}#empresa` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${inicio}#empresa`,
+        name: "Telekinesis IoT",
+        url: inicio,
+        logo: `${sitioUrl}/icon.png`,
+        description: meta.descripcion,
+        telephone: `+502 ${config.telefono}`,
+        email: config.correo,
+        address: { "@type": "PostalAddress", addressCountry: "GT" },
+        areaServed: { "@type": "Country", name: "Guatemala" },
+      },
+    ],
   };
 }
